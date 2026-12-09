@@ -31,8 +31,8 @@
               }
             ],
             "styles": [
-              "./src/styles/ng-zorro-antd-theme.less",
-              "./src/styles/styles.sass"
+              "src/styles/ng-zorro-antd-theme.less",
+              "src/styles/styles.sass"
             ],
             "extractLicenses": false,
             "allowedCommonJsDependencies": [
@@ -68,7 +68,13 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.production.ts"
+                }
+              ]
             },
             "development": {
               "optimization": false,
@@ -88,7 +94,11 @@
               "buildTarget": "frontend:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "host": "0.0.0.0",
+            "port": 5156
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test",

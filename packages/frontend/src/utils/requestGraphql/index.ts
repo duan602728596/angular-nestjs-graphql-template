@@ -1,5 +1,6 @@
 import type { Query as IGraphQLQuerySchema } from '@backend/graphql/schema'
 import { type ExecutionResult, GraphQLError } from 'graphql'
+import { environment } from '#environments/environment'
 
 export interface IQuery {
   variables: any
@@ -20,7 +21,7 @@ export async function requestGraphql(body: IQuery): Promise<IGraphQLResBody> {
     const reqTimeoutTimer: number | NodeJS.Timeout = setTimeout((): void => {
       abortController.abort()
     }, 60_000)
-    const res: Response = await fetch('http://localhost:5157/api/graphql', {
+    const res: Response = await fetch(new URL('api/graphql', environment.backendUrl), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
