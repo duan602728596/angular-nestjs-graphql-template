@@ -21,7 +21,7 @@ function handleServerSideRenderMiddleware(req: ExpressRequest, res: ExpressRespo
     .catch(next)
 }
 
-const server: Server = Server.instance({
+const server: Server = Server.create({
   staticDir: browserDistFolder,
   ssrMiddleware: handleServerSideRenderMiddleware,
 })

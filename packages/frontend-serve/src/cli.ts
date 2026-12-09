@@ -23,7 +23,7 @@ const staticDir: string = nil(positionals[0], 'The resource directory must be pr
 const absStaticDir: string = exists(join(rootDir, staticDir), 'The resource directory does not exist.')
 const port: number = Number(args.port)
 
-const server: Server = new Server({
+const server: Server = Server.create({
   staticDir: absStaticDir,
   port,
 })
