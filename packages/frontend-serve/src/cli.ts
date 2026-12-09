@@ -6,9 +6,12 @@ import { exists, nil } from './verify.ts'
 
 /**
  * cli入口
+ * - positionals
+ *   0: 静态资源目录
+ * - args
+ *   port: server的端口号
  */
-
-const { values: args, positionals } = parseArgs({
+const { positionals, values: args } = parseArgs({
   options: {
     port: {
       type: 'string',
