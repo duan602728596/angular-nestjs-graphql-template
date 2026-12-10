@@ -1,5 +1,5 @@
 import { type ComponentFixture, TestBed } from '@angular/core/testing'
-import { createTestAppConfig } from '../app.config.testing'
+import { createTestingAppConfig } from '../app.config.testing'
 import { NumberCounting } from './number-counting'
 
 describe('numberCounting', (): void => {
@@ -9,7 +9,7 @@ describe('numberCounting', (): void => {
   beforeEach(async (): Promise<void> => {
     await TestBed.configureTestingModule({
       imports: [NumberCounting],
-      providers: createTestAppConfig().providers,
+      providers: createTestingAppConfig().providers,
     }).compileComponents()
 
     fixture = TestBed.createComponent(NumberCounting)
