@@ -14,8 +14,8 @@ import { appRoutesProviders } from './app.routes'
 
 /**
  * 创建appConfig
- * @param {string} locale
- * @param {string} baseHref
+ * @param {string} locale - 语言
+ * @param {string | undefined} baseHref - 解出来的可能带有语言的baseHref
  * @return {Promise<ApplicationConfig>}
  */
 export async function createAppConfig(locale: string = 'en-US', baseHref: string | undefined = undefined): Promise<ApplicationConfig> {

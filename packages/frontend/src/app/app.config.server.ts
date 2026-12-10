@@ -11,8 +11,8 @@ const serverConfig: ApplicationConfig = {
 
 /**
  * 创建SSR的appConfig
- * @param {string} locale
- * @param {string} baseHref
+ * @param {string} locale - 语言
+ * @param {string | undefined} baseHref - 解出来的可能带有语言的baseHref
  * @return {Promise<ApplicationConfig>}
  */
 export async function createServerAppConfig(locale: string = 'en-US', baseHref: string | undefined = undefined): Promise<ApplicationConfig> {

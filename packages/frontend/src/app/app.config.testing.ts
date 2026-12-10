@@ -10,8 +10,9 @@ import { appRoutesProviders } from './app.routes'
 
 /**
  * 测试用的appConfig
- * @param locale
- * @param baseHref
+ * @param {string} locale - 语言
+ * @param {string | undefined} baseHref - 解出来的可能带有语言的baseHref
+ * @return {ApplicationConfig}
  */
 export function createTestingAppConfig(locale: string = 'en-US', baseHref: string | undefined = undefined): ApplicationConfig {
   const _locale: string = Object.hasOwn(localeMap, locale) ? locale : 'en-US'
