@@ -1,12 +1,15 @@
-import { APP_BASE_HREF, registerLocaleData } from '@angular/common'
-import { type ApplicationConfig, inject, LOCALE_ID, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core'
+import { registerLocaleData } from '@angular/common'
+import { type ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core'
 import { provideClientHydration } from '@angular/platform-browser'
-import { type InterpolatableTranslationObject, provideTranslateLoader, provideTranslateService, TranslateService } from '@ngx-translate/core'
+import {
+  type InterpolatableTranslationObject, provideTranslateLoader, provideTranslateService, TranslateService,
+} from '@ngx-translate/core'
 import { provideNzNativeDateAdapter } from 'ng-zorro-antd/core/time'
 import { provideNzI18n } from 'ng-zorro-antd/i18n'
 import { firstValueFrom } from 'rxjs'
 import { type ILocaleItem, localeMap } from '#utils/i18n'
 import { I18nTranslateLoader } from '#utils/i18n/I18nLoader'
+import { provideAppBaseHref, provideLocalId } from '#utils/providers'
 import { appRoutesProviders } from './app.routes'
 
 /**
@@ -30,10 +33,7 @@ export async function createAppConfig(locale: string = 'en-US', baseHref: string
 
       // 路由
       appRoutesProviders,
-      baseHref ? {
-        provide: APP_BASE_HREF,
-        useValue: baseHref,
-      } : [],
+      provideAppBaseHref(baseHref),
 
       // i18n
       provideTranslateService({
@@ -51,10 +51,7 @@ export async function createAppConfig(locale: string = 'en-US', baseHref: string
         locale: _locale,
         firstDayOfWeek: 0,
       }),
-      ngLocale ? {
-        provide: LOCALE_ID,
-        useValue: _locale,
-      } : [],
+      provideLocalId(_locale, ngLocale),
     ],
   }
 }

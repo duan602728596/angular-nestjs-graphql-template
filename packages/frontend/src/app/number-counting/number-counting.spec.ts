@@ -1,5 +1,5 @@
 import { type ComponentFixture, TestBed } from '@angular/core/testing'
-import { createTestAppConfig } from '../app.config.test'
+import { createTestAppConfig } from '../app.config.testing'
 import { NumberCounting } from './number-counting'
 
 describe('numberCounting', (): void => {

@@ -1,9 +1,9 @@
 import type { II18nMessages } from './index'
-import { Injectable } from '@angular/core'
+import { type DefaultExport, Injectable } from '@angular/core'
 import { TranslateLoader, type TranslationObject } from '@ngx-translate/core'
 import { from, type Observable } from 'rxjs'
 
-type TI18nMessageModule = Promise<{ default: II18nMessages }>
+type TI18nMessageModule = Promise<DefaultExport<II18nMessages>>
 
 /**
  * ngx-translate加载i18n
@@ -16,9 +16,6 @@ export class I18nTranslateLoader implements TranslateLoader {
   }
 
   getTranslation(lang: string): Observable<TranslationObject> {
-    return from(
-      this.i18nMap[lang]()
-        .then((o: { default: II18nMessages }): TranslationObject => o.default.translations),
-    )
+    return from(this.i18nMap[lang]().then((o: DefaultExport<II18nMessages>): TranslationObject => o.default.translations))
   }
 }

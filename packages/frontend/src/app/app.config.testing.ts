@@ -1,6 +1,8 @@
 import { APP_BASE_HREF } from '@angular/common'
 import { type ApplicationConfig, inject, provideAppInitializer } from '@angular/core'
-import { type InterpolatableTranslationObject, provideTranslateLoader, provideTranslateService, TranslateService } from '@ngx-translate/core'
+import {
+  type InterpolatableTranslationObject, provideTranslateLoader, provideTranslateService, TranslateService,
+} from '@ngx-translate/core'
 import { firstValueFrom } from 'rxjs'
 import { localeMap } from '#utils/i18n'
 import { I18nTranslateLoader } from '#utils/i18n/I18nLoader'
@@ -11,7 +13,7 @@ import { appRoutesProviders } from './app.routes'
  * @param locale
  * @param baseHref
  */
-export function createTestAppConfig(locale: string = 'en-US', baseHref: string | undefined = undefined): ApplicationConfig {
+export function createTestingAppConfig(locale: string = 'en-US', baseHref: string | undefined = undefined): ApplicationConfig {
   const _locale: string = Object.hasOwn(localeMap, locale) ? locale : 'en-US'
 
   return {
