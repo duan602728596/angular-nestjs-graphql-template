@@ -1,5 +1,5 @@
 import type { NzMessageRef, NzMessageService } from 'ng-zorro-antd/message'
-import type { TNgInjectAsync, TNgPromiseType } from '#types/angularTypes'
+import type { TNgInjectAsync, TNgTypeAsync } from '#types/angularTypes'
 import type { IServiceDataReturnType } from '#types/response'
 import type { IGraphQLQuerySchema } from '#utils/request'
 import { NgTemplateOutlet } from '@angular/common'
@@ -26,7 +26,7 @@ export class MilitaryGenerals implements OnInit {
   private readonly pendingTasks: PendingTasks = inject(PendingTasks)
 
   private readonly messageServiceAsync: TNgInjectAsync<NzMessageService> = injectAsync(
-    (): TNgPromiseType<NzMessageService> => import('ng-zorro-antd/message').then(m => m.NzMessageService))
+    (): TNgTypeAsync<NzMessageService> => import('ng-zorro-antd/message').then(m => m.NzMessageService))
 
   private readonly militaryGeneralsService: MilitaryGeneralsService = inject(MilitaryGeneralsService)
 

@@ -19,7 +19,7 @@ export type TNgInjectAsync<T> = () => Promise<T>
  * injectAsync((): TPromiseType<AStoreType> => import('./a.store')).then(m => m.aStore)
  * @typeParam T
  */
-export type TNgPromiseType<T> = Promise<Type<T>>
+export type TNgTypeAsync<T> = Promise<Type<T>>
 
 /**
  * 定义mcp服务的execute的返回类型
