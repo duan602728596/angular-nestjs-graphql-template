@@ -13,6 +13,7 @@ export type TNumberCountingStoreTypes = ISignalStore<
   {
     add(): void
     sub(): void
+    setCount(payload: number): void
   }
 >
 
@@ -35,10 +36,15 @@ export const NumberCountingStore: TNumberCountingStoreTypes['TypeStore'] = signa
         count: state.count + 1,
       }))
     },
+
     sub(): void {
       patchState(store, (state: TNumberCountingStoreTypes['State']): Pick<TNumberCountingStoreTypes['State'], 'count'> => ({
         count: state.count - 1,
       }))
+    },
+
+    setCount(payload: number): void {
+      patchState(store, { count: payload })
     },
   })),
 
@@ -54,7 +60,8 @@ export const NumberCountingStore: TNumberCountingStoreTypes['TypeStore'] = signa
         return
       }
 
-      const initialState: TNumberCountingStoreTypes['State'] | undefined = transferState.get(NUMBER_COUNTING_STORE_KEY, undefined)
+      const initialState: TNumberCountingStoreTypes['State'] | undefined
+        = transferState.get(NUMBER_COUNTING_STORE_KEY, undefined)
       initialState && patchState(store, initialState)
     },
   }),

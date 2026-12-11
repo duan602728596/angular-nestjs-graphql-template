@@ -43,6 +43,7 @@ export default combine(
     },
     rules: {
       'antfu/consistent-list-newline': ['error', {
+        CallExpression: false,
         ImportDeclaration: false,
       }],
       'antfu/no-top-level-await': ['off'],
