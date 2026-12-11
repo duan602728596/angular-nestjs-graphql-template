@@ -1,4 +1,4 @@
-import type { Type } from '@angular/core'
+import type { ProviderToken } from '@angular/core'
 
 /**
  * 为angular的http的response body额外添加一个context
@@ -16,10 +16,10 @@ export type TNgInjectAsync<T> = () => Promise<T>
 
 /**
  * ng的injectAsync的函数返回类型，例如
- * injectAsync((): TPromiseType<AStoreType> => import('./a.store')).then(m => m.aStore)
+ * injectAsync((): TNgTypeAsync<Service> => import('./service')).then(m => m.service)
  * @typeParam T
  */
-export type TNgTypeAsync<T> = Promise<Type<T>>
+export type TNgTypeAsync<T> = Promise<ProviderToken<T>>
 
 /**
  * 定义mcp服务的execute的返回类型
