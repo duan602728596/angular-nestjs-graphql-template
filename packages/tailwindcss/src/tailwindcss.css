@@ -14,3 +14,51 @@
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
+
+/**
+ * direction utilities
+ * .dir-ltr: 设置direction为ltr
+ * .dir-rtl: 设置direction为rtl
+ */
+@utility dir-ltr {
+  direction: ltr;
+}
+
+@utility dir-rtl {
+  direction: rtl;
+}
+
+/**
+ * direction base
+ * [data-dir="ltr"]: 设置direction为ltr
+ * [data-dir="rtl"]: 设置direction为rtl
+ * 通常为封闭组件的root设置，使得html的dir不会影响到组件
+ */
+@layer base {
+  [data-dir="ltr"] {
+    direction: ltr;
+  }
+
+  [data-dir="rtl"] {
+    direction: rtl;
+  }
+}
+
+/**
+ * data-dir variants
+ * data-dir-rtl:text-right
+ * data-dir-ltr:text-left
+ * 在`文件->设置->语言和框架->样式表->方言`中，将“项目CSS方言”设置为"PostCSS"
+ */
+@custom-variant data-dir-ltr {
+  &:where([data-dir="ltr"], [data-dir="ltr"] *) {
+    @slot;
+  }
+}
+
+@custom-variant data-dir-rtl {
+  &:where([data-dir="rtl"], [data-dir="rtl"] *) {
+    @slot;
+  }
+}
+
