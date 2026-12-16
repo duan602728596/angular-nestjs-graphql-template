@@ -1,4 +1,4 @@
-import type { MilitaryGeneralItemModel } from './military-generals.model.ts'
+import type { MilitaryGeneralItemModel } from './military-generals.gql.model.ts'
 import { InfluencesEnum } from './military-generals.enum.ts'
 
 export const militaryGeneralsMockData: Array<MilitaryGeneralItemModel> = [

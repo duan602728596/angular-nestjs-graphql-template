@@ -1,6 +1,6 @@
-import type { MilitaryGeneralInformationModel } from './military-general-information.model.ts'
+import type { MilitaryGeneralInformationGqlModel } from './military-general-information.gql.model.ts'
 
-export const militaryGeneralInformationMockData: Array<MilitaryGeneralInformationModel> = [
+export const militaryGeneralInformationMockData: Array<MilitaryGeneralInformationGqlModel> = [
   { id: 1, attack: 90, defense: 92 },
   { id: 2, attack: 120, defense: 95 },
   { id: 3, attack: 119, defense: 88 },

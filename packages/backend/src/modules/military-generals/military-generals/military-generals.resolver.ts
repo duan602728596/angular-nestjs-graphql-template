@@ -1,8 +1,10 @@
 import type { GraphQLScalarType } from 'graphql'
 import { Args, Int, Parent, Query, ResolveField, Resolver } from '@nestjs/graphql'
-import { MilitaryGeneralInformationModel } from '../military-general-information/military-general-information.model.ts'
+import {
+  MilitaryGeneralInformationGqlModel,
+} from '../military-general-information/military-general-information.gql.model.ts'
 import { MilitaryGeneralInformationService } from '../military-general-information/military-general-information.service.ts'
-import { MilitaryGeneralItemModel, MilitaryGeneralsModel } from './military-generals.model.ts'
+import { MilitaryGeneralItemModel, MilitaryGeneralsGqlModel } from './military-generals.gql.model.ts'
 import { MilitaryGeneralsService } from './military-generals.service.ts'
 
 @Resolver((): typeof MilitaryGeneralItemModel => MilitaryGeneralItemModel)
@@ -11,25 +13,25 @@ export class MilitaryGeneralItemResolver {
     private readonly militaryGeneralInformationService: MilitaryGeneralInformationService,
   ) {}
 
-  @ResolveField((): typeof MilitaryGeneralInformationModel => MilitaryGeneralInformationModel, {
+  @ResolveField((): typeof MilitaryGeneralInformationGqlModel => MilitaryGeneralInformationGqlModel, {
     name: 'militaryGeneralInformation',
     nullable: true,
     description: '武将的攻击力和防御力信息',
   })
   getMilitaryGeneralInformationByParent(
     @Parent() parent: MilitaryGeneralItemModel,
-  ): MilitaryGeneralInformationModel | null {
+  ): MilitaryGeneralInformationGqlModel | null {
     return this.militaryGeneralInformationService.getMilitaryGeneralInformation(parent.id)
   }
 }
 
-@Resolver((): typeof MilitaryGeneralsModel => MilitaryGeneralsModel)
+@Resolver((): typeof MilitaryGeneralsGqlModel => MilitaryGeneralsGqlModel)
 export class MilitaryGeneralsResolver {
   constructor(
     private readonly militaryGeneralsService: MilitaryGeneralsService,
   ) {}
 
-  @Query((): typeof MilitaryGeneralsModel => MilitaryGeneralsModel, { description: '武将基本信息' })
+  @Query((): typeof MilitaryGeneralsGqlModel => MilitaryGeneralsGqlModel, { description: '武将基本信息' })
   militaryGenerals(): object {
     return {}
   }
