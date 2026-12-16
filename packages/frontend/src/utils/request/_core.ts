@@ -1,3 +1,5 @@
+import { environment } from '#environments/environment'
+
 interface ICoreRequestOptions {
   /** 请求方式 */
   method?: string
@@ -36,6 +38,14 @@ interface IResponseFailed {
 
 export type TResponse<D> = IResponseSuccess<D> | IResponseFailed
 
+/* 创建默认的headers */
+export function _defaultHeaders(): Record<string, string> {
+  return {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${environment.token}`,
+  }
+}
+
 /* 定义函数逻辑 */
 export function _core(url: string | URL | Request, options: IArrayBufferRequestOptions): Promise<TResponse<ArrayBuffer>>
 export function _core(url: string | URL | Request, options: ITextRequestOptions): Promise<TResponse<string>>
@@ -59,6 +69,7 @@ export async function _core(
     const _options: TCoreRequestOptions = options ?? {}
     const requestInit: RequestInit = {
       method: _options.method || 'GET',
+      headers: _defaultHeaders(),
       body: _options.body ? JSON.stringify(_options.body) : undefined,
       signal: abortController.signal,
     }

@@ -19,6 +19,7 @@ import { MilitaryGeneralsService } from './military-generals.service'
     NzButtonModule,
     InfluencePipe,
   ],
+  providers: [MilitaryGeneralsService],
   templateUrl: './military-generals.html',
   styleUrl: './military-generals.sass',
 })
