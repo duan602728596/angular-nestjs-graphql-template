@@ -10,6 +10,9 @@
       "@backend/*": [
         "../backend/*"
       ],
+      "#directives/*": [
+        "./src/directives/*"
+      ],
       "#environments/*": [
         "./src/environments/*"
       ],

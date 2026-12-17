@@ -23,6 +23,7 @@
   "dependencies": {
     "@angular-nestjs-graphql-template/frontend-serve": "workspace:*",
     "@angular-nestjs-graphql-template/shared": "workspace:*",
+    "@angular/aria": "^22.1.7",
     "@angular/common": "^22.1.7",
     "@angular/compiler": "^22.1.7",
     "@angular/core": "^22.1.7",
