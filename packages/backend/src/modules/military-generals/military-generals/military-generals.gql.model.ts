@@ -1,8 +1,8 @@
-import { ObjectType } from '@nestjs/graphql'
+import { Field, ObjectType } from '@nestjs/graphql'
 import {
   MilitaryGeneralInformationGqlModel,
 } from '../military-general-information/military-general-information.gql.model.ts'
-import { InfluencesEnum } from './military-generals.enum.ts'
+import { InfluencesEnum, InfluencesEnumScalar } from './military-generals.enum.ts'
 
 @ObjectType({ description: '单个武将基本信息' })
 export class MilitaryGeneralItemModel {
@@ -10,7 +10,7 @@ export class MilitaryGeneralItemModel {
   /** 武将名字 */
   name!: string
   /** 武将阵营 */
-  influence!: InfluencesEnum
+  @Field(() => InfluencesEnumScalar) influence!: InfluencesEnum
   /** 武将的攻击力和防御力 */
   militaryGeneralInformation?: MilitaryGeneralInformationGqlModel | null
 }

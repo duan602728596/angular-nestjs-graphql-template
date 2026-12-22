@@ -1,5 +1,7 @@
+import type { GraphQLScalarType } from 'graphql'
 import { InfluencesEnum } from '@angular-nestjs-graphql-template/shared/enum'
 import { registerEnumType } from '@nestjs/graphql'
+import { createEnumValueScalar } from '../../../utils/graphqlScalar/createEnumValueScalar.ts'
 
 registerEnumType(InfluencesEnum, {
   name: 'InfluencesEnum',
@@ -16,5 +18,6 @@ registerEnumType(InfluencesEnum, {
     },
   },
 })
+export const InfluencesEnumScalar: GraphQLScalarType = createEnumValueScalar('InfluencesEnum', InfluencesEnum)
 
 export { InfluencesEnum }
