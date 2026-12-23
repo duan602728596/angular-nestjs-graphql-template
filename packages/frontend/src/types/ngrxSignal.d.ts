@@ -1,8 +1,12 @@
 import type { Signal, Type } from '@angular/core'
 import type { StateSource, WritableStateSource } from '@ngrx/signals'
 
-type SignalStateToState<T> = {
+export type SignalStateToState<T> = {
   [K in keyof T]: T[K] extends Signal<infer U> ? U : T[K];
+}
+
+export type StateToSignalState<T> = {
+  [K in keyof T]: T[K] extends Signal<unknown> ? T[K] : Signal<T[K]>;
 }
 
 /**
