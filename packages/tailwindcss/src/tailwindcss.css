@@ -62,3 +62,20 @@
   }
 }
 
+/**
+ * data-theme variants
+ * data-theme-light:text-blue
+ * data-theme-dark:text-red
+ */
+@custom-variant data-theme-light {
+  &:where([data-theme="light"], [data-theme="light"] *) {
+    @slot;
+  }
+}
+
+@custom-variant data-theme-dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+}
+
