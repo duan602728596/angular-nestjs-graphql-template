@@ -42,7 +42,7 @@ export async function createAppConfig(locale: string = 'en-US', baseHref: string
       }),
       provideAppInitializer((): Promise<InterpolatableTranslationObject> => {
         const translate: TranslateService = inject<TranslateService>(TranslateService)
-        return firstValueFrom(translate.use(locale))
+        return firstValueFrom(translate.use(_locale))
       }),
 
       // antd i18n
