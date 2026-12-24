@@ -23,7 +23,7 @@ export async function createAppConfig(locale: string = 'en-US', baseHref: string
   const { i18n, ngLocale }: ILocaleItem = await localeMap[_locale]()
 
   if (ngLocale) {
-    registerLocaleData(ngLocale, locale)
+    registerLocaleData(ngLocale, _locale)
   }
 
   return {
