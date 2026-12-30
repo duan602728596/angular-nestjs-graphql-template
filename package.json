@@ -17,6 +17,7 @@
     "@angular-eslint/template-parser": "^22.5.0",
     "@angular/cli": "^22.1.8",
     "@antfu/eslint-config": "^9.5.1",
+    "@exhaustive-ui/mcp": "^22.26.0",
     "@nx/angular": "^24.1.1",
     "@playwright/mcp": "^0.0.85",
     "@types/node": "^26",

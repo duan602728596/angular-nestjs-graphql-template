@@ -1,20 +1,30 @@
-<ng-template #listTpl let-item="item">
-  <tr>
-    <td class="px-4 py-2 border border-gray-300">{{ item.id }}</td>
-    <td class="px-4 py-2 border border-gray-300">{{ item.name }}</td>
-    <td class="px-4 py-2 border border-gray-300">{{ item.influence | influence }}</td>
-  </tr>
-</ng-template>
+<p-toast key="fetch-error" position="top-center" [life]="1500" />
 
 <div class="p-4">
-  <button nz-button routerLink="">{{ 'common.back' | translate }}</button>
+  <p-button [label]="'common.back' | translate" routerLink="" />
   <div class="mt-4">
-    <table class="border border-gray-300">
-      <tbody>
-        @for (item of militaryGeneralsList(); track item.id) {
-          <ng-container *ngTemplateOutlet="listTpl; context: { item }"></ng-container>
-        }
-      </tbody>
-    </table>
+    <p-table [value]="militaryGeneralsList()" showGridlines>
+      <ng-template #colgroup>
+        <colgroup>
+          <col class="w-50">
+          <col class="w-50">
+          <col class="w-50">
+        </colgroup>
+      </ng-template>
+      <ng-template #header>
+        <tr [style]="`--p-datatable-header-cell-background: ${$dt('gray.50').value};`">
+          <th>#</th>
+          <th>Name</th>
+          <th>Influence</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-item>
+        <tr>
+          <td>{{ item.id }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.influence | influence }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
   </div>
 </div>

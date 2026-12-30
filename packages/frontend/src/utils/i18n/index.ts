@@ -1,4 +1,4 @@
-import type { NzI18nInterface } from 'ng-zorro-antd/i18n'
+import type { Locale } from '@exhaustive-ui/locale/js/locale.js'
 
 export interface II18nMessages {
   locale: string
@@ -6,20 +6,20 @@ export interface II18nMessages {
 }
 
 export interface ILocaleItem {
-  i18n: NzI18nInterface
+  i18n: Locale
   ngLocale?: any
 }
 
 /** 所有locale文件 */
 export const localeMap: Record<string, () => Promise<ILocaleItem>> = {
   'en-US': async (): Promise<ILocaleItem> => {
-    const { en_US } = await import('ng-zorro-antd/i18n')
-    return { i18n: en_US }
+    const { en } = await import('@exhaustive-ui/locale/js/en.js', { with: { type: 'json' } })
+    return { i18n: en }
   },
 
   'zh-CN': async (): Promise<ILocaleItem> => {
     const [{ zh_CN }, { default: ngLocale }] = await Promise.all([
-      import('ng-zorro-antd/i18n'),
+      import('@exhaustive-ui/locale/js/zh_CN.js'),
       import('@angular/common/locales/zh'),
     ])
     return { i18n: zh_CN, ngLocale }

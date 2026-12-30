@@ -1,7 +1,11 @@
 <div class="p-4">
   <h1 class="title">{{ 'home.title' | translate }}</h1>
   <div class="flex gap-2">
-    <button nz-button nzType="primary" routerLink="military-generals">military-generals</button>
-    <button nz-button nzType="primary" routerLink="number-counting">number-counting</button>
+    <button pButton routerLink="military-generals">
+      <span pButtonLabel>military-generals</span>
+    </button>
+    <button pButton routerLink="number-counting">
+      <span pButtonLabel>number-counting</span>
+    </button>
   </div>
 </div>

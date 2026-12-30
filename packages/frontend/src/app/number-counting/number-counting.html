@@ -1,9 +1,9 @@
 <div class="p-4">
-  <button nz-button routerLink="">{{ 'common.back' | translate }}</button>
+  <p-button [label]="'common.back' | translate" routerLink="" />
   <div class="flex mt-4 gap-2">
-    <button nz-button (click)="numberCountingStore.add()">+</button>
-    <input nz-input class="w-20 text-center" [value]="numberCountingStore.count()">
-    <button nz-button (click)="numberCountingStore.sub()">-</button>
+    <p-button severity="secondary" variant="outlined" [icon]="icons.plus" (click)="numberCountingStore.add()" />
+    <input pInputText class="w-40 text-center" [value]="numberCountingStore.count()">
+    <p-button severity="secondary" variant="outlined" [icon]="icons.minus" (click)="numberCountingStore.sub()" />
   </div>
   <div class="mt-4">
     Count is {{ numberCountingStore.isOdd() ? 'odd' : 'even' }} number.

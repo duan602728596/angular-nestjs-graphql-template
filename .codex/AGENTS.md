@@ -1,3 +1,6 @@
+This project uses ExhaustiveUI. Before writing code with it, read node_modules/@exhaustive-ui/core/AGENTS.md,
+then the card of each component you use. After changing templates, run: npx -y @exhaustive-ui/mcp check.
+
 # Language Preferences
 
 - 默认使用简体中文回复。
