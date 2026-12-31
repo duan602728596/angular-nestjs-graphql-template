@@ -11,10 +11,13 @@
  * @reference '@angular-nestjs-graphql-template/tailwindcss';
  * ```
  */
-@layer preflight, theme, base, components, utilities;
+@layer preflight, exhaustive-ui, theme, base, components, utilities;
+
 @import 'tailwindcss/preflight.css' layer(preflight);
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
+
+@import '@exhaustive-ui/tailwindcss' layer(exhaustive-ui);
 
 /**
  * direction utilities
@@ -79,4 +82,3 @@
     @slot;
   }
 }
-

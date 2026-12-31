@@ -6,6 +6,7 @@
     ".": "./src/tailwindcss.css"
   },
   "dependencies": {
+    "@exhaustive-ui/tailwindcss": "^22.27.0",
     "tailwindcss": "^4.3.3"
   }
 }
